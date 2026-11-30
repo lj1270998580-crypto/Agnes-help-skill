@@ -1,8 +1,8 @@
 # Agnes AI API 完整文档
 
-> **文档版本：** v1.3.13
+> **文档版本：** v1.3.14
 > **来源：** https://agnes-ai.com/doc/overview 及其子页面
-> **整理时间：** 2026-11-26（2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
+> **整理时间：** 2026-11-30（2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
 > **GitHub 仓库：** https://github.com/lj1270998580-crypto/Agnes-help-skill
 > **本文档整合了 Agnes AI API 官方在线文档的全部内容，方便 Agent 快速获取信息**
 
@@ -29,6 +29,8 @@
 14. [Agnes Image 2.5 Flash](#十三agnes-image-25-flash)（2026-09 新增）
 15. [Agnes Sys1 1.0 决策模型](#agnes-sys1-10-决策模型)（2026-11 新增，已正式上线）
 
+> **⏸️ 2026-11-30 官方现行口径：Agent Plan「5 小时窗口限额限时取消」：** 国际站 https://www.agnes-ai.com/zh-Hans/docs/tokenplan 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/tokenplan 均以加粗提示「Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准。活动期间按套餐剩余 Credits 使用，不受原 5 小时窗口额度限制；套餐总额度、有效期、模型折扣及 RPM 限制保持不变。」四档套餐（Lite / Plus / Pro / Max）月付与年付卡片均标注「5 小时限额限时取消」，新增「5 小时窗口限时取消与扣款顺序」小节，并改写 FAQ「Credits、5 小时窗口和 RPM 有什么区别？」。扣款顺序：① 先使用套餐剩余 Credits（不受原窗口额度限制）→ ② 不足部分使用加购积分包 → ③ 两者均不足时需补充额度后再调用。本次仅限时取消窗口限额，**不增加套餐 Credits 总量、不补回已消耗额度**，套餐有效期 / 模型折扣 / RPM 仍独立生效，**不影响 Token Plan 配额规则**。本地 v1.3.13 及此前版本记为「套餐额度受每 5 小时窗口限额约束」，与官方现行口径相反，本次据两站交叉核对结果订正；属限时活动口径，恢复时间以公告为准，账户实际权益以控制台为准。详见第十章 10.7。
+>
 > **🎞️ 2026-11-26 官方补录 Agnes 3.0 系列视频理解（video_url 输入）：** 国际站与国内站的 `agnes-3.0-flash` / `agnes-3.0-pro` 独立文档页（https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash 、https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-30-flash 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-30-pro ）均已将输入模态写为「文本、图像 URL、视频画面（Chat Completions）」，并新增「视频理解」小节。调用方式：`POST /v1/chat/completions` 的 `messages[].content` 中传 `{"type": "video_url", "video_url": {"url": "data:video/mp4;base64,<BASE64>"}}`，官方示例将本地 MP4 编码为 Data URI，可识别短视频画面先后顺序（黄 → 蓝 → 红）。官方说明「该输入格式已在国际站完成验证，模型访问权限以账户及 API Key 权限为准」；国内站文档示例 Base URL 为 `https://api.agnes-ai.cn/v1`。规格与价格不变：3.0 Flash 512K / 65,536 输出、刊例价 `$0.005/$0.05/$0.15` 且 default 用户现价全 `$0`；3.0 Pro 1M / 256K 输出、刊例价 `$0.01/$0.10/$0.30`（付费）。非新增模型、非改价，视频理解输入与 `POST /v1/videos` 视频生成是不同能力。
 >
 > **⏳ 2026-11-21 官方发布 `agnes-2.5-flash` 下线公告：** 模型文档 https://www.agnes-ai.com/zh-Hans/docs/agnes-25-flash 与定价页 https://www.agnes-ai.com/zh-Hans/docs/pricing 均已标注：`agnes-2.5-flash` 将于 **2026 年 11 月 30 日**正式下线，请提前迁移至 `agnes-3.0-flash`（https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash；default 用户免费、512K 上下文、65,536 最大输出、三端点 + Thinking）。下线前的可用性、RPM 与计费以账户 / API Key 权限为准；`agnes-2.0-flash` 已废弃，不作为兼容回退。Token Plan 文本配额对应模型亦为 `agnes-3.0-flash`。
@@ -2175,12 +2177,16 @@ curl -sS -X POST "https://apihub.agnes-ai.com/v1/videos" \
   | 视频 | 1.0（限时 0.8） | 1.0（限时 0.8） | 0.98（限时 0.7） | 0.95（限时 0.7） |
 
   > 图片和视频任务中，超过模型免费参考图片张数后产生的输入图片费用按固定金额折算 Credits，**不参与会员折扣**。折扣以控制台公布的最新明细为准。
-- **5 小时窗口：** 套餐额度受每 5 小时窗口限额约束（与 RPM 同时生效）；可加购**永久有效、不受窗口约束**的 Credits 积分包：
+- **⏸️ 5 小时窗口限额限时取消（2026-11-30 官方现行口径）：** 官方订阅计划页现以加粗提示「**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准。活动期间按套餐剩余 Credits 使用，不受原 5 小时窗口额度限制；套餐总额度、有效期、模型折扣及 RPM 限制保持不变。**」此前版本记「套餐额度受每 5 小时窗口限额约束（与 RPM 同时生效）」，已据官方现行口径订正。
+  - **限时取消期间的扣款顺序**：① 先使用套餐剩余 Credits（不受原 5 小时窗口额度限制）→ ② 套餐剩余 Credits 不足时用加购积分包补足 → ③ 两者均不足时需补充额度后再调用
+  - 本次仅限时取消窗口限额，**不增加套餐 Credits 总量、不补回已消耗额度**；套餐有效期、模型折扣与 RPM 限制仍独立生效；**不影响 Token Plan 配额规则**
+  - 属限时活动口径，恢复时间以公告为准，账户实际权益以控制台展示为准
+- **可加购积分包（永久有效、套餐到期余额保留）**：
   - Mini 20,000 Credits $2.99 / Standard 100,000 $14.99 / Premium 240,000 $34.99 / Ultimate 600,000 $85.99
   - 套餐到期后保留的积分包余额不代表套餐折扣、RPM 或其他会员权益继续有效
 - **订阅价格决定 Credits 额度，模型折扣决定实际消耗**；例如 Pro 月付 $29.99 含 240,000 Credits，调用按刊例价折算 Credits 后适用 Pro 折扣
 - 购买 / 升级：国际站订阅控制台 https://platform.agnes-ai.com/subscribe/subscription?from=website
-- 生效日期：2026-10-29（年付档位、积分包与完整折扣系数于 2026-11-07 据官方文档补充）
+- 生效日期：2026-10-29（年付档位、积分包与完整折扣系数于 2026-11-07 据官方文档补充；5 小时窗口限额限时取消于 2026-11-30 据官方订阅计划页现行口径补充）
 
 > ⚠️ **免费 / 限时免费仅适用于 default（默认）用户**：Agent Plan 与 Token Plan 用户按刊例价（或对应折扣）计费，不参与默认用户的免费与体验价优惠。
 
