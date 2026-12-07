@@ -1,8 +1,8 @@
 # Agnes AI API 完整文档
 
-> **文档版本：** v1.3.15
+> **文档版本：** v1.3.16
 > **来源：** https://agnes-ai.com/doc/overview 及其子页面
-> **整理时间：** 2026-12-03（2026-12-03 国际站 + 国内站定价页 / 3.0 Pro 文档 / 订阅计划页交叉核对：新增 `agnes-3.0-pro` 闲时七折（12-03～12-31 23:59:59，UTC+8，工作日 21:00～次日 09:00 + 周末全天；$0.07 / $0.007 / $0.21 每百万 Token，国内站 ¥0.49 / ¥0.049 / ¥1.40；Agent Plan 叠加套餐折扣 ×0.7）；`agnes-2.5-flash` 已从官方定价页文本模型表移除且独立文档页 301 跳转至 `agnes-30-flash`，按已下线处理，统一迁移至 `agnes-3.0-flash`；2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
+> **整理时间：** 2026-12-07（2026-12-07 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：官方新增 Agnes Video 3.0 Preview 预告，状态待上线、仅文生视频、刊例价与接口参数待公布，尚未开放调用；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-03 国际站 + 国内站定价页 / 3.0 Pro 文档 / 订阅计划页交叉核对：新增 `agnes-3.0-pro` 闲时七折（12-03～12-31 23:59:59，UTC+8，工作日 21:00～次日 09:00 + 周末全天；$0.07 / $0.007 / $0.21 每百万 Token，国内站 ¥0.49 / ¥0.049 / ¥1.40；Agent Plan 叠加套餐折扣 ×0.7）；`agnes-2.5-flash` 已从官方定价页文本模型表移除且独立文档页 301 跳转至 `agnes-30-flash`，按已下线处理，统一迁移至 `agnes-3.0-flash`；2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
 > **GitHub 仓库：** https://github.com/lj1270998580-crypto/Agnes-help-skill
 > **本文档整合了 Agnes AI API 官方在线文档的全部内容，方便 Agent 快速获取信息**
 
@@ -28,7 +28,10 @@
 13. [Agnes 3.0 Flash](#十二agnes-30-flash)（2026-09 新增）
 14. [Agnes Image 2.5 Flash](#十三agnes-image-25-flash)（2026-09 新增）
 15. [Agnes Sys1 1.0 决策模型](#agnes-sys1-10-决策模型)（2026-11 新增，已正式上线）
+16. [Agnes Video 3.0 Preview（预告 · 待上线）](#agnes-video-30-preview预告--待上线)（2026-12 新增）
 
+> **🎬 2026-12-07 官方新增 Agnes Video 3.0 Preview 预告（待上线）：** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/pricing 的「视频模型」章节开头均新增条目：「**Agnes Video 3.0 Preview 待上线，仅支持文生视频。刊例价、接口参数与计费规则待公布。**」独立文档页：国际站 https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview 、国内站 https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview（2026-12-07 两站 live 一致）。状态为**待上线、尚未开放调用**，上线时间及开放安排以后续公告为准；接口地址、模型调用标识、请求/响应参数、调用示例与计费规则均待公布，本文档不提供虚构端点或参数。当前可用视频模型仍为 `agnes-video-2.5-flash`（default 用户限时免费）与 `agnes-video-2.5`（付费高清），其余模型集合、价格、RPM、订阅与折扣无变化。
+>
 > **🌙 2026-12-03 官方新增 `agnes-3.0-pro` 限时闲时优惠：** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 、https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro 、https://www.agnes-ai.com/zh-Hans/docs/tokenplan 与国内站对应页面均已新增：仅限 `agnes-3.0-pro`，**2026-12-03 起生效至 2026-12-31 23:59:59**（后续是否延期以通知为准），时区统一 **UTC+8（北京／新加坡时间）**；优惠时段为**周一至周五每日 21:00 至次日 09:00、周六及周日全天**，21:00 起享优惠、09:00 起恢复常规计费（周末除外），跨日时段仍受活动截止限制。活动时段内普通输入、输入缓存命中与输出 Token 均享刊例价七折（系数 0.7）：国际站输入缓存未命中 **$0.07/M**、缓存命中 **$0.007/M**、输出 **$0.21/M**；国内站对应 **¥0.49/M / ¥0.049/M / ¥1.40/M**。Agent Plan 用户可叠加套餐模型折扣：`本次扣除 Credits = 刊例价对应 Credits × 套餐折扣系数 × 0.7`（上表单价未叠加套餐折扣）；`default` 用户按闲时单价计费。非优惠时段及活动结束后恢复常规计费，其他模型与套餐规则不变。详见第九章与第十章 10.7。
 >
 > **⛔ 2026-12-03 `agnes-2.5-flash` 已从官方定价页移除：** 国际站 + 国内站定价页文本模型表均已无 `agnes-2.5-flash` 条目；其独立文档页 https://www.agnes-ai.com/zh-Hans/docs/agnes-25-flash 现 **301 跳转至 `agnes-30-flash`**。结合 11-21 下线公告与 11-30 下线日，按**已下线**处理，新接入与存量应用统一迁移至 `agnes-3.0-flash`（default 用户免费、512K 上下文、65,536 最大输出、三端点 + Thinking）。部分 CDN 缓存页仍显示旧「计划于 2026-11-30 下线」表述，以 live 页面为准；`agnes-2.0-flash` 已废弃，不可作回退。
@@ -2055,6 +2058,26 @@ curl -sS -X POST "https://apihub.agnes-ai.com/v1/videos" \
 - `seconds` 使用字符串 `"4"`–`"12"`，`n` 固定为 `1`
 - 所有模式推荐使用 `video_id` 和 `model_name=agnes-video-2.5-flash` 查询
 - 不要在前端代码、日志或公开仓库中暴露 API Key
+
+---
+
+## Agnes Video 3.0 Preview（预告 · 待上线）
+
+> 新增预告（2026-12-07 巡检发现）：国际站 https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview
+> 国内站 https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview
+
+Agnes AI 新一代视频模型，**待上线**，仅支持文生视频（输入文本 → 输出视频）。
+
+| 项目 | 说明 |
+|------|------|
+| 模型 | Agnes Video 3.0 Preview |
+| 状态 | **待上线，尚未开放调用**（上线时间及开放安排以后续公告为准） |
+| 生成方式 | 仅支持文生视频 |
+| 输入 / 输出 | 文本 / 视频 |
+| 刊例价 | 待公布（价格公布后官方将同步更新模型定价页） |
+| 接口参数 | 待公布（接口地址、模型调用标识、请求与响应参数、调用示例均未发布） |
+
+本文档不提供该模型的虚构调用示例或端点；如需生成视频，请使用已上线的 `agnes-video-2.5-flash`（default 用户限时免费）或 `agnes-video-2.5`（付费高清），参见第七、八章。
 
 ---
 

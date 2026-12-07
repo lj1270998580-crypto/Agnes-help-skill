@@ -1,6 +1,6 @@
 ---
 name: agnes-ai-support
-version: "1.3.15"
+version: "1.3.16"
 description: |
   Agnes AI API 接入支持与问题排查 Skill。帮助新用户完成 Agnes AI API 的接入配置，
   诊断和解决接入过程中遇到的认证、参数、响应、图像生成、视频生成等各类问题。
@@ -14,9 +14,9 @@ description: |
 
 # Agnes AI API 接入支持与问题排查
 
-> **Skill 版本：** v1.3.15
+> **Skill 版本：** v1.3.16
 > **适用工具：** OpenClaw / Claude Code / Claude Desktop / Hermes / Codex / WorkBuddy / Cherry Studio / Opencode / Kimi Work
-> **更新日期：** 2026-12-03
+> **更新日期：** 2026-12-07
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
 > **官方进度看板：** https://github.com/users/AgnesAI-Labs/projects/1
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
@@ -272,9 +272,20 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 
 ---
 
-## 0. 重要公告（最新：2026-12-03）
+## 0. 重要公告（最新：2026-12-07）
 
-> 最新公告见下方「🌙 agnes-3.0-pro 闲时优惠 + agnes-2.5-flash 已从定价页移除」。以下为限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+> 最新公告见下方「🎬 Agnes Video 3.0 Preview 预告（待上线）」。以下为闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+
+### 🎬 Agnes Video 3.0 Preview 预告（待上线 · 2026-12-07 巡检发现）
+
+> **官方新增预告**：国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/pricing 的「视频模型」章节开头均新增条目：「**Agnes Video 3.0 Preview 待上线，仅支持文生视频。刊例价、接口参数与计费规则待公布。**」独立文档页：国际站 https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview 、国内站 https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview （2026-12-07 核对，两站 live 一致）。
+>
+> - **状态**：**待上线，尚未开放调用**；上线时间及开放安排以后续公告为准
+> - **生成方式**：仅支持文生视频（输入文本 → 输出视频）；接口地址、模型调用标识、请求/响应参数、调用示例与计费规则均**待公布**，本 Skill 不提供任何虚构参数或调用示例
+> - **价格**：刊例价待公布；官方说明价格公布后将同步更新模型定价页
+> - **当前可用视频模型不变**：`agnes-video-2.5-flash`（default 用户限时免费）与 `agnes-video-2.5`（付费高清）仍为现有选项；`agnes-video-30-preview` **不可用于生产调用**
+>
+> 注：本次为 2026-12-07 国际站 + 国内站定价页 / 独立文档页交叉核对后的同步；其余模型集合、刊例价、RPM、订阅计划、折扣与换算基准均无变化。三文件已更新并递增版本至 v1.3.16。
 
 ### 🌙 agnes-3.0-pro 闲时优惠 + agnes-2.5-flash 已从定价页移除（2026-12-03 巡检发现）
 
@@ -495,10 +506,12 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 | `agnes-video-v2.0` | 视频 | ✅ 免费（$0/秒） |
 | `agnes-video-2.5-flash` | 视频 | ✅ 免费（$0/秒，限时免费；原价 $0.025/秒） |
 | `agnes-video-2.5` | 视频 | 💰 付费（720P $0.025/秒、1080P 与 1K $0.040/秒、2K $0.055/秒） |
+| `agnes-video-30-preview` | 视频（预告） | ⏳ **待上线**（仅文生视频，价格/接口待公布，暂不可调用） |
 | `agnes-2.5-pro` / `-beta` / `-alpha` / `-theta` | 文本推理 | 💰 付费（pro/alpha：$0.045/$0.45/$0.90；beta/theta：$0.01/$0.10/$0.30；theta 于 2026-11-10 由 pro 档下调至 beta 档） |
 
 > 官方定价来源：https://www.agnes-ai.com/zh-Hans/docs/pricing
 > 注意：免费/付费状态可能随官方活动调整，以官方定价页与账户账单为准。
+> 状态更新（2026-12-07）：官方定价页与独立文档页新增 `agnes-video-30-preview`（Agnes Video 3.0 Preview）预告：**待上线**、仅文生视频、刊例价与接口参数待公布，暂不可调用（详见第 0 章）
 > 状态更新（2026-12-03）：`agnes-2.5-flash` 已从官方定价页文本模型表移除，独立文档页 301 跳转至 `agnes-30-flash`，按**已下线**处理；`agnes-3.0-pro` 新增 2026-12-03～12-31 闲时七折（详见第 0 章）
 > 状态更新（2026-11-21）：`agnes-2.5-flash` 官方已公告 **2026-11-30 下线**，请迁移至 `agnes-3.0-flash`（下线前仍按现行免费/计费规则）；`agnes-sys1-1.0` 已由「即将上线」改为 **「已正式上线」**（专用接口 `POST /v1/systemone`，输入 $0.03/M、输出免费，账户权限以控制台为准）。
 > 状态更新（2026-11-22）：`agnes-3.0-pro` 独立文档页（国际站 + 国内站）已由「即将上线」改为 **「已正式上线」**，与定价页口径一致（刊例价 $0.01/$0.10/$0.30，与 2.5-pro-beta / theta 同档；上下文 1M、最大输出 256K），账户可用性以控制台为准。
@@ -509,6 +522,7 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 - **必须使用 video_id 查询视频结果**，不要用 task_id 查询
 - 使用 task_id 查询会导致视频排队过长（超过 5 分钟大概率是接口搞错了）
 - 视频文档（2.5 Flash）：https://www.agnes-ai.com/zh-Hans/docs/agnes-video-25-flash
+- 视频文档（3.0 Preview 预告 · 待上线）：https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview
 - 视频文档（v2.0）：https://agnes-ai.com/doc/agnes-video-v20
 - 社区 Skill 中的视频接口可能未更新，请以官方文档为准
 
@@ -566,6 +580,7 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 | 图像快速生成 | `agnes-image-2.0-flash`（免费） | `/v1/images/generations` |
 | 视频生成（推荐 / 免费） | `agnes-video-2.5-flash` | `/v1/videos` |
 | 视频生成（付费，高清） | `agnes-video-2.5` | `/v1/videos` |
+| ~~视频生成（预告 · 待上线，暂不可调用）~~ | `agnes-video-30-preview`（仅文生视频，接口未公布） | 待公布 |
 | 视频生成（旧版 / 免费） | `agnes-video-v2.0` | `/v1/videos` |
 
 ### Step 3 — 配置请求
@@ -954,6 +969,14 @@ curl https://apihub.agnes-ai.com/v1/chat/completions \
 - Flash 专属校验顺序：`size` → `images` → `audios` → `videos`，返回首个检测到的错误；校验失败不创建任务、不计费
 - 价格：原价 $0.025/second，**现价 $0/second（限时免费）**；限时免费期间输出视频秒数、输入视频秒数与参考图片均按 `$0` 计费（计费公式与 Video 2.5 相同）
 - **重要：必须用 video_id 查询，task_id 会导致排队过长**
+
+### agnes-video-30-preview（预告 · 待上线 · 2026-12-07 巡检发现）
+- 模型 ID（官方页面标题）：`Agnes Video 3.0 Preview`，文档页 `agnes-video-30-preview`
+- **状态：待上线，尚未开放调用**；上线时间及开放安排以后续公告为准
+- 生成方式：**仅文生视频**（输入文本 → 输出视频）
+- 刊例价、**接口地址、模型调用标识、请求/响应参数、调用示例与计费规则均待公布**；官方说明价格公布后同步更新模型定价页
+- 请勿据此猜测端点或参数；当前视频生成仍用 `agnes-video-2.5-flash`（免费）或 `agnes-video-2.5`（付费）
+- 官方文档：国际站 https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview ；国内站 https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview
 
 ## 5. 常见错误速查表
 
