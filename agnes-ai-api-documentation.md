@@ -1,8 +1,8 @@
 # Agnes AI API 完整文档
 
-> **文档版本：** v1.3.17
+> **文档版本：** v1.3.18
 > **来源：** https://agnes-ai.com/doc/overview 及其子页面
-> **整理时间：** 2026-12-08（2026-12-08 国际站 + 国内站定价页 / 订阅计划页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 由「待上线、价格与接口待公布」改为**已在国际站上线、优先 Agent Plan 体验**，公布模型 ID `agnes-video-3.0-preview`、仅文生视频、480P/720P/1080P 刊例价 $0.08/秒（国内站 ¥0.50/秒）、创建 `POST /v1/videos`、查询 `GET /agnesapi?video_id=...&model_name=...`（不含 `/v1` 前缀）与查询超时/轮询建议；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-07 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：官方新增 Agnes Video 3.0 Preview 预告，状态待上线、仅文生视频、刊例价与接口参数待公布，尚未开放调用；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-03 国际站 + 国内站定价页 / 3.0 Pro 文档 / 订阅计划页交叉核对：新增 `agnes-3.0-pro` 闲时七折（12-03～12-31 23:59:59，UTC+8，工作日 21:00～次日 09:00 + 周末全天；$0.07 / $0.007 / $0.21 每百万 Token，国内站 ¥0.49 / ¥0.049 / ¥1.40；Agent Plan 叠加套餐折扣 ×0.7）；`agnes-2.5-flash` 已从官方定价页文本模型表移除且独立文档页 301 跳转至 `agnes-30-flash`，按已下线处理，统一迁移至 `agnes-3.0-flash`；2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
+> **整理时间：** 2026-12-10（2026-12-10 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 分辨率口径订正为**仅 1080P 单档**，`size` 参数仅 `"1080P"`，此前 480P/720P/1080P 三档作废；价格 $0.08/秒（国内站 ¥0.50/秒）、接口与轮询建议不变；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-08 国际站 + 国内站定价页 / 订阅计划页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 由「待上线、价格与接口待公布」改为**已在国际站上线、优先 Agent Plan 体验**，公布模型 ID `agnes-video-3.0-preview`、仅文生视频、480P/720P/1080P 刊例价 $0.08/秒（国内站 ¥0.50/秒）、创建 `POST /v1/videos`、查询 `GET /agnesapi?video_id=...&model_name=...`（不含 `/v1` 前缀）与查询超时/轮询建议；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-07 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：官方新增 Agnes Video 3.0 Preview 预告，状态待上线、仅文生视频、刊例价与接口参数待公布，尚未开放调用；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-03 国际站 + 国内站定价页 / 3.0 Pro 文档 / 订阅计划页交叉核对：新增 `agnes-3.0-pro` 闲时七折（12-03～12-31 23:59:59，UTC+8，工作日 21:00～次日 09:00 + 周末全天；$0.07 / $0.007 / $0.21 每百万 Token，国内站 ¥0.49 / ¥0.049 / ¥1.40；Agent Plan 叠加套餐折扣 ×0.7）；`agnes-2.5-flash` 已从官方定价页文本模型表移除且独立文档页 301 跳转至 `agnes-30-flash`，按已下线处理，统一迁移至 `agnes-3.0-flash`；2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
 > **GitHub 仓库：** https://github.com/lj1270998580-crypto/Agnes-help-skill
 > **本文档整合了 Agnes AI API 官方在线文档的全部内容，方便 Agent 快速获取信息**
 
@@ -30,7 +30,9 @@
 15. [Agnes Sys1 1.0 决策模型](#agnes-sys1-10-决策模型)（2026-11 新增，已正式上线）
 16. [Agnes Video 3.0 Preview（已上线 · 仅文生视频）](#agnes-video-30-preview已上线--仅文生视频)（2026-12 新增）
 
-> **🎬 2026-12-08 官方更新：Agnes Video 3.0 Preview 已在国际站上线，优先 Agent Plan 体验。** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 、https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview 、https://www.agnes-ai.com/zh-Hans/docs/tokenplan 与国内站对应页面（https://www.agnes-ai.cn/zh-Hans/docs/pricing 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview 、https://www.agnes-ai.cn/zh-Hans/docs/tokenplan ）两站 live 一致。模型 ID `agnes-video-3.0-preview`，仅支持文生视频（`mode: "text"`），分辨率 `480P` / `720P` / `1080P`；刊例价国际站三档均 **$0.08/秒**（5 秒视频 $0.40）、国内站均 **¥0.50/秒**（5 秒视频 ¥2.50）。创建任务 `POST /v1/videos`，查询任务 `GET /agnesapi?video_id=<VIDEO_ID>&model_name=agnes-video-3.0-preview`（查询地址**不含 `/v1` 前缀**，用 `video_id` 不用 `id`/`task_id`）；完成响应顶层 `url` 为视频地址。官方建议单次查询超时 180 秒、两次查询间隔 10 秒、整体轮询 3,600 秒（1 小时，可按需延长），超时 / `429` / 临时错误时延迟后继续查询同一 `video_id`，避免重复创建付费任务。Agent Plan 按刊例价折算 Credits，实际访问权限、折扣与扣费以控制台规则和账单为准。2026-12-07 记录的「待上线、价格与接口待公布」状态已由本次更新取代；其余模型集合、文本/图片价格、RPM、订阅与折扣无变化。
+> **🔧 2026-12-10 官方更新：Agnes Video 3.0 Preview 分辨率订正为仅 `1080P` 单档。** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 、https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/pricing 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview 当前均只列 `1080P` 一档：定价页刊例价表仅一行 `1080P $0.08/秒`（国内站 ¥0.50/秒），独立文档页「概述」写分辨率支持 `1080P`、「请求参数」`size` 仅 `"1080P"`。本地此前记录的 `480P` / `720P` / `1080P` 三档口径作废，`size` 仅可用 `"1080P"`；价格、接口（`POST /v1/videos`）、查询（`GET /agnesapi?video_id=...&model_name=agnes-video-3.0-preview`）、请求参数与轮询建议均不变，其余模型集合、价格、RPM、订阅与折扣无变化。
+>
+> **🎬 2026-12-08 官方更新：Agnes Video 3.0 Preview 已在国际站上线，优先 Agent Plan 体验。** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 、https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview 、https://www.agnes-ai.com/zh-Hans/docs/tokenplan 与国内站对应页面（https://www.agnes-ai.cn/zh-Hans/docs/pricing 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview 、https://www.agnes-ai.cn/zh-Hans/docs/tokenplan ）两站 live 一致。模型 ID `agnes-video-3.0-preview`，仅支持文生视频（`mode: "text"`），分辨率 `480P` / `720P` / `1080P`（**分辨率口径已于 2026-12-10 订正为仅 `1080P`，见上方最新公告**）；刊例价国际站三档均 **$0.08/秒**（5 秒视频 $0.40）、国内站均 **¥0.50/秒**（5 秒视频 ¥2.50）。创建任务 `POST /v1/videos`，查询任务 `GET /agnesapi?video_id=<VIDEO_ID>&model_name=agnes-video-3.0-preview`（查询地址**不含 `/v1` 前缀**，用 `video_id` 不用 `id`/`task_id`）；完成响应顶层 `url` 为视频地址。官方建议单次查询超时 180 秒、两次查询间隔 10 秒、整体轮询 3,600 秒（1 小时，可按需延长），超时 / `429` / 临时错误时延迟后继续查询同一 `video_id`，避免重复创建付费任务。Agent Plan 按刊例价折算 Credits，实际访问权限、折扣与扣费以控制台规则和账单为准。2026-12-07 记录的「待上线、价格与接口待公布」状态已由本次更新取代；其余模型集合、文本/图片价格、RPM、订阅与折扣无变化。
 >
 > **🎬 2026-12-07 历史记录：官方新增 Agnes Video 3.0 Preview 预告（待上线）。** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/pricing 的「视频模型」章节开头均新增条目：「**Agnes Video 3.0 Preview 待上线，仅支持文生视频。刊例价、接口参数与计费规则待公布。**」独立文档页：国际站 https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview 、国内站 https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview（2026-12-07 两站 live 一致）。状态为**待上线、尚未开放调用**，上线时间及开放安排以后续公告为准；接口地址、模型调用标识、请求/响应参数、调用示例与计费规则均待公布，本文档不提供虚构端点或参数。当前可用视频模型仍为 `agnes-video-2.5-flash`（default 用户限时免费）与 `agnes-video-2.5`（付费高清），其余模型集合、价格、RPM、订阅与折扣无变化。
 >
@@ -2077,8 +2079,8 @@ Agnes AI 新一代视频模型，**已在国际站上线，优先在 Agent Plan 
 | 状态 | **已在国际站上线**（优先 Agent Plan 体验；权限/折扣/扣费以控制台为准） |
 | 生成方式 | 仅文生视频，`mode: "text"` |
 | 输入 / 输出 | 文本 / 视频 |
-| 分辨率 | `480P`、`720P`、`1080P` |
-| 刊例价 | 国际站三档均 **$0.08 / 秒**（5 秒视频 $0.40）；国内站三档均 **¥0.50 / 秒**（5 秒视频 ¥2.50） |
+| 分辨率 | **仅 `1080P`**（2026-12-10 订正；此前 `480P`、`720P`、`1080P` 三档作废） |
+| 刊例价 | 国际站 **$0.08 / 秒**（5 秒视频 $0.40）；国内站 **¥0.50 / 秒**（5 秒视频 ¥2.50） |
 | Base URL | 国际站 `https://apihub.agnes-ai.com/v1`；国内站 `https://api.agnes-ai.cn/v1` |
 | 创建任务 | `POST /v1/videos` |
 | 查询任务 | `GET /agnesapi?video_id=<VIDEO_ID>&model_name=agnes-video-3.0-preview`（**查询地址不含 `/v1` 前缀**） |
@@ -2091,7 +2093,7 @@ Agnes AI 新一代视频模型，**已在国际站上线，优先在 Agent Plan 
 | `prompt` | string | 是 | 视频文本描述，可描述主体、动作、场景和镜头运动 |
 | `mode` | string | 是 | 使用 `"text"` |
 | `seconds` | string | 否 | 期望视频时长（秒），以字符串传入，如 `"5"` |
-| `size` | string | 否 | `"480P"` / `"720P"` / `"1080P"` |
+| `size` | string | 否 | **仅 `"1080P"`**（2026-12-10 订正，此前 `"480P"` / `"720P"` / `"1080P"` 三档作废） |
 | `aspect_ratio` | string | 否 | 画幅比例，官方示例 `"16:9"` |
 | `seed` | integer | 否 | 随机种子 |
 | `n` | integer | 否 | 输出数量，使用 `1` |
@@ -2108,7 +2110,7 @@ curl -sS --connect-timeout 10 --max-time 180 \
     "prompt": "A silver car driving along a coastal road at sunset, smooth tracking shot, warm cinematic lighting.",
     "mode": "text",
     "seconds": "5",
-    "size": "720P",
+    "size": "1080P",
     "aspect_ratio": "16:9"
   }'
 ```
@@ -2138,7 +2140,7 @@ curl -sS --connect-timeout 10 --max-time 180 \
 视频金额 = 输出视频秒数 × 每秒单价（国际站 $0.08 / 国内站 ¥0.50）
 ```
 
-5 秒视频的刊例价金额为 $0.40（国内站 ¥2.50），三档分辨率相同。适用的订阅折扣与最终扣费以账户计费规则和账单为准。Agent Plan 用户按模型刊例价折算 Credits。
+5 秒视频的刊例价金额为 $0.40（国内站 ¥2.50），当前仅 `1080P` 一档。适用的订阅折扣与最终扣费以账户计费规则和账单为准。Agent Plan 用户按模型刊例价折算 Credits。
 
 如需其他视频模式（首尾帧 / 参考图 / 参考音频），请使用第七、八章的 `agnes-video-2.5` 与 `agnes-video-2.5-flash`。
 
