@@ -2,13 +2,15 @@
 
 > Agnes AI，让世界级 AI 属于每一个人。
 >
-> **当前 Skill 版本：v1.3.18**（2026-12-10 更新）
+> **当前 Skill 版本：v1.3.19**（2026-12-12 更新）
 
 本仓库是 Agnes AI API 的**非官方帮助资源集合**，包含完整 API 文档与通用支持 Skill，帮助开发者快速接入 Agnes AI 全模态 API（文本、图像、视频）。
 
 ---
 
 ## 📢 重要公告
+
+**🧩 Agnes Harness API（AGH）已开放：托管智能体 + 云端沙箱独立计费（2026-12-12 巡检发现）**：官方 [订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) FAQ 已由 11-09 的「AGH 为后续规划、当前未开放」改为「请在控制台查看账户的 AGH API 开通入口与可用状态」；[定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing) 新增「Agnes Harness API」计费章节，并上线 [概述](https://www.agnes-ai.com/zh-Hans/docs/agh-overview) / [快速接入](https://www.agnes-ai.com/zh-Hans/docs/agh) / [连接接口](https://www.agnes-ai.com/zh-Hans/docs/agh-api) / [计费与排错](https://www.agnes-ai.com/zh-Hans/docs/agh-billing) 四个独立文档页（国内站对应页同步，页面 `dateModified` 为 2026-12-10）。这是独立于普通模型 API 的**托管沙箱服务，不是新模型**。计费：云端沙箱 **$0.10/小时**（国内站 ¥0.70/小时，按秒向上取整至分钟、最低 1 分钟），工具调用 **$0.01/次**（¥0.07/次，当前限免、仅成功调用计费），模型调用按所选模型价格与 Token 用量计费，三者分开核算，Agent Plan 模型折扣不推定适用于沙箱/工具。开通入口 https://platform.agnes-ai.com/apiService/aghApi ，专用 Key 前缀 `agh_sk_`（普通 `sk-` Key 不可替代），开机需余额覆盖约 5 分钟沙箱费（约 `$0.00833`，建议 ≥ `$0.01`）；连接发现 `POST https://platform-backend.agnes-ai.com/api/agh/connection`（Bearer AGH Key、body `{}`）返回 `data.sandbox_url` / `data.traffic_token`，沙箱请求注入 `e2b-traffic-access-token`。关闭本地客户端**不会**关闭云端沙箱，须在控制台关闭以停止计费；AGH 仅兼容聊天接口的文本模型可用，图片/视频生成走普通模型 API。其余模型集合、USD/¥ 价格、RPM、Agent Plan / Token Plan、折扣、积分包、3.0-pro 闲时七折与 2.5-flash 下线状态均无变化。Skill 版本更新至 **v1.3.19**。
 
 **🔧 Agnes Video 3.0 Preview 分辨率订正为仅 1080P（2026-12-10 巡检发现）**：官方 [国际站定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing) 与 [独立文档页](https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview) 当前均只列 **`1080P` 单一档**——定价页「刊例价」表仅一行 `1080P $0.08/秒`，文档页「概述」写分辨率支持 `1080P`、`size` 参数仅支持 `"1080P"`；国内站 [定价页](https://www.agnes-ai.cn/zh-Hans/docs/pricing) / [独立文档页](https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview) 同步为仅 `1080P`（¥0.50/秒），两站 live 一致。本地此前记录的 `480P` / `720P` / `1080P` 三档口径已作废，`size` 仅可用 `"1080P"`；价格 $0.08/秒（¥0.50/秒）、接口 `POST /v1/videos` 与查询 `GET /agnesapi?video_id=...&model_name=agnes-video-3.0-preview` 均不变。其余模型集合、文本/图片价格、RPM、订阅、折扣与换算基准，以及 `agnes-3.0-pro` 闲时七折、`agnes-2.5-flash` 下线状态均无变化。Skill 版本更新至 **v1.3.18**。
 
@@ -207,6 +209,7 @@ Headers:
 
 | 日期 | 更新内容 |
 |------|----------|
+| 2026-12-12 | **补录官方 Agnes Harness API（AGH）开放与独立计费**：官网订阅计划页 FAQ 由「后续规划、当前未开放」改为「控制台查看开通入口与可用状态」，定价页新增 AGH 计费章节，并上线 agh-overview / agh / agh-api / agh-billing 四个独立文档页（国际站 + 国内站同步，页面内容日期 2026-12-10，晚于当日巡检）。沙箱 $0.10/小时（¥0.70/小时，分钟级、最低 1 分钟）、工具调用 $0.01/次（¥0.07/次，当前限免、成功计费）、模型 Token 按所选模型计费，三者分开核算；控制台开启、专用 `agh_sk_` Key、连接发现 `POST /api/agh/connection`、双层鉴权与「关闭本地客户端不等于关闭云端沙箱」等要点一并写入 SKILL.md 公告区与第 4 章、API 文档新增独立章节、README 公告区；四处版本更新至 **v1.3.19**。其余模型、价格、RPM、订阅、折扣、闲时七折与 2.5-flash 下线状态无变化 |
 | 2026-12-10 | **订正官方 Agnes Video 3.0 Preview 分辨率为仅 1080P 单档**：国际站定价页 / 独立文档页与国内站对应页面当前均只列 `1080P`（定价页刊例价表仅 `1080P $0.08/秒` 一行、文档页概述「分辨率支持 1080P」、`size` 参数仅 `"1080P"`；国内站 ¥0.50/秒），两站 live 一致。本地此前记录的 480P/720P/1080P 三档口径作废；价格、接口、轮询建议与其余模型集合、价格、RPM、订阅、折扣，以及 3.0-pro 闲时七折、2.5-flash 下线状态均无变化。更新 SKILL.md 公告区/免费模型表/状态更新/第 4 章视频小节、README 公告区、API 文档顶部通知与视频章节；四处版本更新至 **v1.3.18** |
 | 2026-12-08 | **同步官方 Agnes Video 3.0 Preview 由「待上线」转为「已上线」并公布价格与接口**：国际站定价页 / 独立文档页 / 订阅计划页与国内站对应页面均更新为「已在国际站上线，优先在 Agent Plan 中开放体验」，公布模型 ID `agnes-video-3.0-preview`、仅文生视频（`mode: "text"`）、480P/720P/1080P 刊例价 $0.08/秒（国内站 ¥0.50/秒）、创建 `POST /v1/videos`、查询 `GET /agnesapi?video_id=...&model_name=agnes-video-3.0-preview`（不含 `/v1` 前缀）、请求参数与查询超时/轮询建议（180 秒 / 10 秒 / 3,600 秒）；更新 SKILL.md 公告区/免费模型表/模型选择表/视频文档链接/第 4 章视频模型小节、README 公告区、API 文档顶部通知与目录/视频章节；四处版本更新至 **v1.3.17**；其余模型、价格、RPM、订阅与折扣均无变化 |
 | 2026-12-07 | **同步官方 Agnes Video 3.0 Preview 预告（待上线）**：国际站与国内站定价页「视频模型」章节新增条目「Agnes Video 3.0 Preview 待上线，仅支持文生视频。刊例价、接口参数与计费规则待公布。」并上线独立文档页 agnes-video-30-preview（两站 live 一致）。状态为待上线、尚未开放调用，接口/计费规则均待公布，Skill 不提供虚构参数；当前可用视频模型仍为 agnes-video-2.5-flash / agnes-video-2.5。更新 SKILL.md 公告区/免费模型表/模型选择表/视频文档链接/第 4 章视频模型小节、README 公告区、API 文档顶部通知与目录/视频章节；四处版本更新至 **v1.3.16**；其余模型、价格、RPM、订阅与折扣均无变化 |

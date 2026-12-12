@@ -1,6 +1,6 @@
 ---
 name: agnes-ai-support
-version: "1.3.18"
+version: "1.3.19"
 description: |
   Agnes AI API 接入支持与问题排查 Skill。帮助新用户完成 Agnes AI API 的接入配置，
   诊断和解决接入过程中遇到的认证、参数、响应、图像生成、视频生成等各类问题。
@@ -14,9 +14,9 @@ description: |
 
 # Agnes AI API 接入支持与问题排查
 
-> **Skill 版本：** v1.3.18
+> **Skill 版本：** v1.3.19
 > **适用工具：** OpenClaw / Claude Code / Claude Desktop / Hermes / Codex / WorkBuddy / Cherry Studio / Opencode / Kimi Work
-> **更新日期：** 2026-12-10
+> **更新日期：** 2026-12-12
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
 > **官方进度看板：** https://github.com/users/AgnesAI-Labs/projects/1
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
@@ -272,9 +272,21 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 
 ---
 
-## 0. 重要公告（最新：2026-12-10）
+## 0. 重要公告（最新：2026-12-12）
 
-> 最新公告见下方「🔧 Agnes Video 3.0 Preview 分辨率订正为仅 1080P」。以下为此前上线公告与闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+> 最新公告见下方「🧩 Agnes Harness API（AGH）已开放」。以下为此前上线公告与闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+
+### 🧩 Agnes Harness API（AGH）已开放：托管智能体 + 云端沙箱独立计费（2026-12-12 巡检发现）
+
+> **官方状态变更**：官方 [订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) FAQ 已由 11-09 记录的「AGH API 为后续规划、当前未开放」改为「请在控制台查看账户的 AGH API 开通入口与可用状态」；[定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing) 新增「Agnes Harness API」计费章节，并上线 [概述](https://www.agnes-ai.com/zh-Hans/docs/agh-overview) / [快速接入](https://www.agnes-ai.com/zh-Hans/docs/agh) / [连接接口](https://www.agnes-ai.com/zh-Hans/docs/agh-api) / [计费与排错](https://www.agnes-ai.com/zh-Hans/docs/agh-billing) 四个独立文档页（国内站对应页同步；页面 `dateModified` 为 2026-12-10，晚于当日 21:00 巡检，故本次补录）。这是独立于普通模型 API 的**托管沙箱服务，不是新模型**。
+>
+> - **计费**：云端沙箱 **$0.10 / 小时**（国内站 **¥0.70 / 小时**），按实际秒数向上取整至分钟、最低 1 分钟；工具调用 **$0.01 / 次**（¥0.07 / 次），**当前限免**、仅成功调用计费；模型调用按所选模型价格与 Token 用量计费，三者**分开核算**；Agent Plan 模型折扣不推定适用于沙箱 / 工具
+> - **开通与凭据**：控制台 https://platform.agnes-ai.com/apiService/aghApi 开启 **Enable AGH API**；开机校验余额至少覆盖 5 分钟沙箱费（约 `$0.00833`，建议 ≥ `$0.01`），不预扣整小时；专用 Key 前缀 `agh_sk_`，普通 `sk-` 模型 Key 不可替代
+> - **连接**：国际站发现地址 `POST https://platform-backend.agnes-ai.com/api/agh/connection`（`Authorization: Bearer <AGH_KEY>`、请求体 `{}`），返回 `data.sandbox_url` / `data.traffic_token`；沙箱 HTTP / WebSocket 需注入 `e2b-traffic-access-token`，凭据与流量令牌由服务端 / BFF 保管，不放 URL、不硬编码、不跨实例缓存
+> - **停机与排错**：关闭本地网页 / 终端 / 客户端**不会**关闭云端沙箱，须在控制台关闭以停止计费；重开后实例地址可能变化，需重新发现连接；AGH 可用模型为兼容聊天接口的文本模型，图片 / 视频生成请用普通模型 Key 与对应接口，不要把 `/v1/chat/completions` 拼到 `sandbox_url` 后
+> - **其余不变**：模型集合、USD / ¥ 价格、RPM、Agent Plan / Token Plan、折扣表、积分包、`agnes-3.0-pro` 闲时七折与 `agnes-2.5-flash` 下线状态均无变化
+>
+> 注：来源页与核对日期：国际站定价页 / agh-overview / agh / agh-api / agh-billing + 国内站定价页，2026-12-12。三文件已更新并递增版本至 v1.3.19。
 
 ### 🔧 Agnes Video 3.0 Preview 分辨率订正为仅 1080P（2026-12-10 巡检发现）
 
@@ -914,6 +926,15 @@ curl https://apihub.agnes-ai.com/v1/chat/completions \
 - 状态（2026-11-21）：官方定价页与独立文档页均已标注**「已正式上线」**，可通过 API 接入；模型访问权限与速率限制以账户及 API Key 权限为准。请求头 `Authorization: Bearer`，认证同其他模型；字段必填性、数量与长度限制以当前服务说明为准
 - 官方「内部自测估算成绩」（均标注「预估」）：HLE-MultiChoice 39.0%、When2Call 95.2%、WildGuardTest 93.6%、Omniscience 准确率 38.8% / 非幻觉率 73.7%、内部综合折算 71.0/100；非独立验证、非 Artificial Analysis 官方成绩，方法未公开，仅供参考
 - 官方文档：https://www.agnes-ai.com/zh-Hans/docs/agnes-sys1-10
+
+### Agnes Harness API（AGH · 托管沙箱服务，非模型接口 · 2026-12 官方上线）
+
+- 独立服务：模型 + Harness 执行流程 + 云端沙箱（工作目录 `/workspace/data`、会话与工具审批），**不是** `/v1/chat/completions` 系列模型接口
+- 开通：控制台 https://platform.agnes-ai.com/apiService/aghApi → Enable AGH API；专用 Key 前缀 `agh_sk_`；余额至少覆盖 5 分钟沙箱费（约 `$0.00833`，建议 ≥ `$0.01`）
+- 计费：沙箱 **$0.10 / 小时**（国内站 ¥0.70 / 小时，分钟级结算、最低 1 分钟）；工具调用 **$0.01 / 次**（¥0.07 / 次，当前限免、成功才计费）；模型 Token 按所选模型规则计费，三者分开核算
+- 连接发现：`POST https://platform-backend.agnes-ai.com/api/agh/connection`，Bearer AGH Key、body `{}`；返回 `data.sandbox_url` / `data.traffic_token`，沙箱请求注入 `e2b-traffic-access-token`
+- 注意：关闭本地客户端不等于关闭云端沙箱；重开后需重新发现连接；仅兼容聊天接口的文本模型可用，图片 / 视频生成走普通模型 API；凭据与流量令牌由服务端保管，不放 URL / 浏览器
+- 官方文档：https://www.agnes-ai.com/zh-Hans/docs/agh-overview 、https://www.agnes-ai.com/zh-Hans/docs/agh 、https://www.agnes-ai.com/zh-Hans/docs/agh-api 、https://www.agnes-ai.com/zh-Hans/docs/agh-billing
 
 ### agnes-2.0-flash
 - 端点：`POST /v1/chat/completions`
